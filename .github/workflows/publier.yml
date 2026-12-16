@@ -44,6 +44,8 @@ jobs:
         run: node publier.mjs $([ "$MODE" != publier ] && echo "--$MODE")
         env:
           FORCER: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          # Rythme définitif (Jyn, 16 déc. 2026) : lundi, mercredi, vendredi, dimanche. Rien ne part les autres jours.
+          SEULEMENT_JOURS_PREVUS: '1'
       - name: Noter l'alerte
         id: alerte
         if: always()
